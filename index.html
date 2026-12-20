@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohm's Law Study Calculator</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}input,select,textarea{display:block;width:100%;padding:10px;margin:6px 0 14px;box-sizing:border-box}button{padding:10px 18px;cursor:pointer}#result{font-weight:bold;margin-top:18px}</style>
+</head>
+<body>
+<h1>Ohm's Law Study Calculator</h1>
+<p>Voltage equals current multiplied by resistance (V = I x R). Enter any two values and leave the unknown blank.</p>
+<label>Voltage V (volts) <input id="v" type="number" step="any" min="0"></label>
+<label>Current I (amps) <input id="i" type="number" step="any" min="0" value="2"></label>
+<label>Resistance R (ohms) <input id="res" type="number" step="any" min="0" value="6"></label>
+<button id="go">Calculate</button>
+<p id="result" aria-live="polite"></p>
+<script>
+document.getElementById('go').onclick=function(){
+var v=parseFloat(document.getElementById('v').value),i=parseFloat(document.getElementById('i').value),res=parseFloat(document.getElementById('res').value),r=document.getElementById('result');
+if(i>=0&&res>=0&&!(v>=0)){r.textContent='Voltage = '+(i*res).toFixed(4)+' V';}
+else if(v>=0&&res>0&&!(i>=0)){r.textContent='Current = '+(v/res).toFixed(4)+' A';}
+else if(v>=0&&i>0&&!(res>=0)){r.textContent='Resistance = '+(v/i).toFixed(4)+' ohms';}
+else{r.textContent='Enter exactly two values, leaving the unknown blank.';}
+};
+</script>
+</body>
+</html>
